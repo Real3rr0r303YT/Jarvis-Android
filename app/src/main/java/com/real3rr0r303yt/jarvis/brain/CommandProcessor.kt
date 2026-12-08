@@ -149,6 +149,17 @@ class CommandProcessor(appContext: Context) {
         return answer
     }
 
+    private fun spokenDuration(seconds: Int): String {
+        val h = seconds / 3600
+        val m = seconds % 3600 / 60
+        val s = seconds % 60
+        return listOfNotNull(
+            h.takeIf { it > 0 }?.let { "$it Stunden" },
+            m.takeIf { it > 0 }?.let { "$it Minuten" },
+            s.takeIf { it > 0 }?.let { "$it Sekunden" },
+        ).joinToString(" ")
+    }
+
     /** A short, speakable confirmation for the recognised actions. */
     private fun spokenConfirmation(actions: List<JarvisAction>): String {
         val phrases = actions.mapNotNull { action ->
@@ -165,6 +176,8 @@ class CommandProcessor(appContext: Context) {
                 is JarvisAction.SetBrightness -> "Helligkeit ${action.percent} Prozent"
                 is JarvisAction.SetPowerSaver -> "Energiesparmodus ${onOff(action.enabled)}"
                 is JarvisAction.TapText -> "Tippe auf ${action.label}"
+                is JarvisAction.SetTimer -> "Timer ${spokenDuration(action.seconds)}"
+                is JarvisAction.SetAlarm -> "Wecker ${action.hour} Uhr ${if (action.minute > 0) action.minute else ""}".trim()
                 JarvisAction.Back -> "Zurück"
                 JarvisAction.Home -> "Startbildschirm"
                 is JarvisAction.Unknown -> null
@@ -240,6 +253,9 @@ class CommandProcessor(appContext: Context) {
 
         is JarvisAction.TapText ->
             JarvisAccessibilityService.instance?.tapByText(action.label) ?: notEnabled()
+
+        is JarvisAction.SetTimer -> system.setTimer(action.seconds)
+        is JarvisAction.SetAlarm -> system.setAlarm(action.hour, action.minute)
 
         JarvisAction.Back ->
             JarvisAccessibilityService.instance?.let { it.goBack(); true } ?: notEnabled()

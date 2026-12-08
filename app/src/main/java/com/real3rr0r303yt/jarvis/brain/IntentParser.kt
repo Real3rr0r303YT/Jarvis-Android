@@ -35,6 +35,10 @@ class IntentParser {
         val wantsOn = ANY_ON.any { c.contains(it) }
 
         return when {
+            // Timer first: "starte timer" must not launch an app called "timer"
+            matches(c, "timer", "countdown", "stoppuhr auf") ->
+                TimeParsing.durationSeconds(c)?.let { JarvisAction.SetTimer(it) } ?: JarvisAction.Unknown(clause)
+
             // Wi-Fi
             matches(c, "wlan", "wifi", "wi-fi") ->
                 JarvisAction.SetWifi(enabled = resolveOnOff(wantsOn, wantsOff, default = true))
@@ -59,6 +63,10 @@ class IntentParser {
                 val pct = extractPercent(c) ?: if (wantsOff) 10 else 80
                 JarvisAction.SetBrightness(pct)
             }
+
+            // Alarm ("wecker um 7:30", "alarm at 6 pm", "weck mich um 6")
+            matches(c, "wecker", "weck mich", "alarm", "wake me") ->
+                TimeParsing.clockTime(c)?.let { (h, m) -> JarvisAction.SetAlarm(h, m) } ?: JarvisAction.Unknown(clause)
 
             // Compose/send a message ("schreib ...", "sende ... an whatsapp")
             matches(c, "schreib", "schreibe", "nachricht", "message", "text ", "send", "sende") -> {

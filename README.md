@@ -42,7 +42,7 @@ a pitch-black neon-green hacker HUD.
 |---|---|
 | **AccessibilityService** | Reads the on-screen node tree to find the element your command refers to, then performs taps / gestures / text input. |
 | **NotificationListenerService** | Mirrors posted notifications and can send inline replies using the notification's own `RemoteInput` action. |
-| **SystemController** | Wi-Fi, Bluetooth, media/ring/alarm volume, screen brightness, battery-saver, and app launching via public Android APIs. |
+| **SystemController** | Wi-Fi, Bluetooth, media/ring/alarm volume, screen brightness, battery-saver, app launching, and timers / alarms ("timer 5 minutes", "wecker um 7:30") handed to the system clock app, all via public Android APIs. |
 | **Root / Shizuku (optional)** | When available, performs silent radio toggles (`svc wifi …`) with ADB-level privileges. Fully optional — the app degrades gracefully to Settings-panel hand-offs without it. |
 
 ### 2. Jarvis AI Brain & Command Processor

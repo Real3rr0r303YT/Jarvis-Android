@@ -16,6 +16,10 @@ sealed interface JarvisAction {
     data class SetBrightness(val percent: Int) : JarvisAction
     data class SetPowerSaver(val enabled: Boolean) : JarvisAction
 
+    // --- Clock (handed to the system clock app) ---
+    data class SetTimer(val seconds: Int) : JarvisAction
+    data class SetAlarm(val hour: Int, val minute: Int) : JarvisAction
+
     // --- Apps ---
     data class LaunchApp(val query: String) : JarvisAction
 

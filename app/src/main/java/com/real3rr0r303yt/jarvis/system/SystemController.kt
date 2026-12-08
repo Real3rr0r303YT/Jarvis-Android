@@ -3,10 +3,12 @@ package com.real3rr0r303yt.jarvis.system
 import android.annotation.SuppressLint
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothManager
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.media.AudioManager
 import android.os.Build
+import android.provider.AlarmClock
 import android.os.PowerManager
 import android.provider.Settings
 import androidx.annotation.RequiresPermission
@@ -123,6 +125,35 @@ class SystemController(private val appContext: Context) {
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
         )
         JarvisLog.warn("POWER_SAVER toggle -> opened battery saver settings")
+    }
+
+    // -------------------------------------------------------------- Clock
+    /** Starts a countdown in the system clock app without opening it. */
+    fun setTimer(seconds: Int): Boolean = startClock(
+        Intent(AlarmClock.ACTION_SET_TIMER)
+            .putExtra(AlarmClock.EXTRA_LENGTH, seconds)
+            .putExtra(AlarmClock.EXTRA_MESSAGE, "JARVIS")
+            .putExtra(AlarmClock.EXTRA_SKIP_UI, true),
+        "TIMER ${seconds}s",
+    )
+
+    /** Sets a one-time alarm in the system clock app without opening it. */
+    fun setAlarm(hour: Int, minute: Int): Boolean = startClock(
+        Intent(AlarmClock.ACTION_SET_ALARM)
+            .putExtra(AlarmClock.EXTRA_HOUR, hour)
+            .putExtra(AlarmClock.EXTRA_MINUTES, minute)
+            .putExtra(AlarmClock.EXTRA_MESSAGE, "JARVIS")
+            .putExtra(AlarmClock.EXTRA_SKIP_UI, true),
+        "ALARM %02d:%02d".format(hour, minute),
+    )
+
+    private fun startClock(intent: Intent, log: String): Boolean = try {
+        appContext.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        JarvisLog.action(log)
+        true
+    } catch (e: ActivityNotFoundException) {
+        JarvisLog.error("$log failed — no clock app handles it")
+        false
     }
 
     // -------------------------------------------------------------- App launch

@@ -30,6 +30,8 @@
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!-- Normal permission: lets the clock app accept timers/alarms from JARVIS -->
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
 
     <!-- Reply to messaging notifications; query installed apps to launch them -->
     <queries>
