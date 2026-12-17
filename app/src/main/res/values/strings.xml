@@ -3,4 +3,7 @@
     <string name="accessibility_service_label">Jarvis-AI Automation</string>
     <string name="notification_service_label">Jarvis-AI Notifications</string>
     <string name="accessibility_service_description">Allows Jarvis-AI to read on-screen content and perform taps, swipes and gestures to automate tasks you ask for. Everything runs locally on this device; disable it any time from Settings.</string>
+    <string name="widget_voice_title">◉ JARVIS</string>
+    <string name="widget_voice_hint">tap to speak</string>
+    <string name="widget_voice_desc">Start a Jarvis voice command from the home screen</string>
 </resources>

@@ -124,6 +124,7 @@ Jarvis can react to events, not just typed commands:
 ### 7. Voice Output, Overlay & Diagnostics (v1.1.0)
 - **Text-to-Speech** (`TtsManager`) — agent/LLM answers are shown in the action log **and read aloud** (toggle in Settings).
 - **Continuous voice listening** — `AudioTriggerManager` runs an uninterrupted background listening loop in the foreground service, re-opening the mic on transient failures instead of stopping after one burst.
+- **Voice widget** — a home-screen button (`◉ JARVIS · tap to speak`) opens Jarvis and starts listening immediately.
 - **Smart Overlay HUD** (`OverlayHudService`) — a minimalist, draggable neon cyber chip over all apps; tap it for a quick voice command. Needs the draw-over-apps permission.
 - **Auto-Content-Drafting** — when a watched app (e.g. TikTok) opens, the generated draft is **copied to the clipboard** and shown as a notification.
 - **System Diagnostics Tool** (`SystemCheckTool`) — a ReAct agent tool reporting battery, RAM, CPU, network transport and service status, right in the terminal.

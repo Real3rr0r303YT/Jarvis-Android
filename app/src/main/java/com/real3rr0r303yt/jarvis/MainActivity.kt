@@ -65,6 +65,7 @@ class MainActivity : ComponentActivity() {
         processor = CommandProcessor(applicationContext)
         prefs = JarvisPrefs.get(applicationContext)
         requestBaselinePermissions()
+        handleVoiceIntent(intent)
 
         // Re-attach the overlay HUD on launch if the user left it enabled and
         // the permission is still granted.
@@ -97,8 +98,24 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleVoiceIntent(intent)
+    }
+
+    /** The home-screen widget opens the app with [ACTION_VOICE]: start listening right away. */
+    private fun handleVoiceIntent(intent: Intent?) {
+        if (intent?.action != ACTION_VOICE) return
+        intent.action = null // a rotation or relaunch must not start listening again
+        if (!listeningState.value) toggleVoice()
+    }
+
     private fun runRaw(command: String) {
         lifecycleScope.launch { processor.runRawCommand(command) }
+    }
+
+    companion object {
+        const val ACTION_VOICE = "com.real3rr0r303yt.jarvis.action.VOICE"
     }
 
     // ------------------------------------------------------------- voice input
